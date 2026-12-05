@@ -1,0 +1,611 @@
+{
+  "description": "Coastline's README trailer, shot with darkroom (https://github.com/Preponderous-Software/darkroom). Serve web/ on 8783 (see the README), then from the repo root: darkroom shoot tools/darkroom/media.json",
+  "out": "../../docs/preview",
+  "vars": {
+    "base": "http://127.0.0.1:8783/"
+  },
+  "devices": {
+    "trailer": {
+      "width": 960,
+      "height": 600
+    }
+  },
+  "budgets": {
+    "gif_mb": 3,
+    "mp4_kb": 600,
+    "webm_kb": 400,
+    "still_kb": 200
+  },
+  "shots": [
+    {
+      "name": "trailer",
+      "kind": "clip",
+      "comment": "Three beats, each played at the game's own speed on a paced page clock (0.1 s of game time per frame, 10 fps), with the waits between beats left out: the 100 m, 10 m and 1 m chains (the 1 m one laid round the shore in 3D), the Koch islet growing step by step in the sand tray, and the nets ending on the log-log diagram whose slope is the coast's dimension. The guesses are answered by clicking the game's own choices.",
+      "device": "trailer",
+      "url": "{base}?new=1&economy=0&quality=2",
+      "ready": "window.__coast && !document.getElementById('title').hidden",
+      "clock": {
+        "mode": "paced",
+        "step": 0.1
+      },
+      "timeout": 1800,
+      "failOnConsole": [
+        "error"
+      ],
+      "css": "#arrow, #prompt, #hud-buttons { display: none !important; } #fade { transition: none !important; }",
+      "setup": [
+        {
+          "js": "window.__dr = { stand(key, d, pitch) { const S = __coast.S, s = S[key]; const at = {x: s.x - S.inland[0] * d, z: s.z - S.inland[1] * d}; __coast.tp(at.x, at.z, S.look(at, s), pitch); }, shore(u) { const S = __coast.S, s = S.start, i = S.inland, a = 1 + u, b = 20 - 4 * u, c = 6 + 4 * u; const at = {x: s[0] + i[0] * a, z: s[1] + i[1] * a}; __coast.tp(at.x, at.z, S.look(at, {x: s[0] + i[1] * b - i[0] * c, z: s[1] - i[0] * b - i[1] * c}), 0.45); }, ok() { document.querySelector('#panel-buttons .primary').click(); }, pick(id) { document.querySelector('#choices [data-id=\"' + id + '\"]').click(); }, use(key, d, pitch) { this.stand(key, d, pitch); } }"
+        },
+        {
+          "frames": 5
+        }
+      ],
+      "steps": [
+        {
+          "repeat": 8,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "document.querySelector('#title-buttons .primary').click()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /How long is the coast/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok(); __dr.stand('cairn', -1.6, 0.35)"
+        },
+        {
+          "frames": 2
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /100 m chain/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 12,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok(); __dr.stand('cairn', -1.6, 0.35)"
+        },
+        {
+          "frames": 2
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /10 m chain/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 12,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Two answers/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok(); __dr.stand('cairn', -1.6, 0.35)"
+        },
+        {
+          "frames": 2
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Before you lay it/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.pick('lot')"
+        },
+        {
+          "repeat": 26,
+          "steps": [
+            {
+              "js": "__dr.shore(u)"
+            },
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "until": "!document.getElementById('panel').hidden",
+          "max": 60,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "repeat": 16,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /So how long/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Richardson/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "document.getElementById('fade-card').textContent.length > 0",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 9,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "until": "__coast.G.scene === 2 && __coast.G.mode === 'play' && document.getElementById('fade').hidden",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.stand('tray', -1.7, 0.6)"
+        },
+        {
+          "frames": 2
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /A smaller island/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Keep going forever/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.pick('settles')"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /And the coast/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.pick('endless')"
+        },
+        {
+          "frames": 2
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden",
+          "max": 60,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "repeat": 16,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /The coast doesn/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 14,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Bays inside bays/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "document.getElementById('fade-card').textContent.length > 0",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 9,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "until": "__coast.G.scene === 3 && __coast.G.mode === 'play' && document.getElementById('fade').hidden",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.stand('netPost', 1.8, 0.3)"
+        },
+        {
+          "frames": 2
+        },
+        {
+          "js": "__coast.act()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Count instead/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /16 m net/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /Halve the mesh/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.pick('between')"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /8 m net/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /4 m net/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /2 m net/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /1 m net/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        },
+        {
+          "js": "__dr.ok()"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /How rough/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "js": "__dr.pick('1.3')"
+        },
+        {
+          "until": "!document.getElementById('panel').hidden && /slope is the dimension/.test(document.getElementById('panel-title').textContent)",
+          "max": 200,
+          "steps": [
+            {
+              "frames": 1
+            }
+          ]
+        },
+        {
+          "repeat": 20,
+          "steps": [
+            {
+              "frames": 1
+            },
+            {
+              "capture": true
+            }
+          ]
+        }
+      ],
+      "fps": 10,
+      "gif": {
+        "width": 640,
+        "hold_last_ms": 1500
+      },
+      "video": {
+        "formats": [
+          "mp4",
+          "webm"
+        ],
+        "hold_last": 1.5
+      },
+      "poster": 130,
+      "caption": "Three moments from the game: shorter chains find a longer coast, the Koch islet grows bumps on bumps, and the nets give the coast's dimension, 1.26.",
+      "alt": "Animation of Coastline: the 100 m, 10 m and 1 m chains measure the island's coast at 375 m, 627 m and 1,130 m, the last one laid along the shore in 3D; a triangle islet in a sand tray grows into a Koch snowflake step by step while its area levels off and its coast keeps growing; nets of shrinking mesh are counted and a log-log diagram shows the coast's dimension, 1.26."
+    }
+  ]
+}

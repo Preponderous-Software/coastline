@@ -2,13 +2,21 @@
 
 A walkable 3D island that teaches fractals, in the browser on Strata. You are a cartographer's apprentice, and your first job sounds easy: measure the coast. Desktop and phone both work.
 
-![Laying the 1 m chain round the island](docs/preview/chain.png)
+<!-- darkroom:shot trailer -->
+![Animation of Coastline: the 100 m, 10 m and 1 m chains measure the island's coast at 375 m, 627 m and 1,130 m, the last one laid along the shore in 3D; a triangle islet in a sand tray grows into a Koch snowflake step by step while its area levels off and its coast keeps growing; nets of shrinking mesh are counted and a log-log diagram shows the coast's dimension, 1.26.](docs/preview/trailer.gif)
+
+*Three moments from the game: shorter chains find a longer coast, the Koch islet grows bumps on bumps, and the nets give the coast's dimension, 1.26.*
+
+[MP4 version](docs/preview/trailer.mp4)
+<!-- darkroom:end -->
 
 It has three scenes and is [live in the browser](https://coastline.play.danielstephenson.dev):
 
 1. **The Ruler:** lay 100 m, 10 m and 1 m chains round the coast. Guess before the last one whether the length will settle. It doesn't: the answer depends on your ruler (Richardson, and Mandelbrot's 1967 "How long is the coast of Britain?").
 2. **The Snowflake:** add bumps to every edge of a triangle islet in the sand tray. Guess where the area and the coastline end up. The area stops at 8/5 of the triangle, but the coast grows 4/3 longer at every step, without end.
 3. **The Net:** cast nets of shrinking mesh over the coast and count the squares it touches. Guess what halving the mesh does. Only then does the log–log diagram appear: its slope is the coast's dimension, between a line (1) and an area (2). Last, real coasts for comparison.
+
+![Laying the 1 m chain round the island](docs/preview/chain.png)
 
 ## Play it online
 
@@ -60,7 +68,7 @@ Nothing in the game is typed in by hand. Every number is computed from one coast
 | `web/scene.js` | The island's ground, the camp, and the chain, net and islet meshes |
 | `web/main.js` | Engine boot, input, HUD, panels, figures and story |
 | `web/vendor/` | The Strata kit and the arcade hall's prebuilt engine and walking code, unmodified |
-| `tools/` | The Windows launcher and its small server, and `build-release.sh` (the release zip) |
+| `tools/` | The Windows launcher and its small server, `build-release.sh` (the release zip), and `darkroom/media.json` (the trailer's shot list) |
 
 ## Test it
 
@@ -71,6 +79,15 @@ node tests/play.cjs shots   # needs the server running
 ```
 
 `tests/play.cjs` plays scenes 1 to 3 in Chromium with software GL on a desktop, a Pixel 7 and an iPhone 14 viewport. It takes screenshots of each scene and fails on console errors or horizontal overflow. Set `BASE` to test another address.
+
+## The trailer
+
+The clip at the top is the real game, shot by [darkroom](https://github.com/Preponderous-Software/darkroom) (0.7 or newer) from [`tools/darkroom/media.json`](tools/darkroom/media.json). Each moment plays at the game's own speed on darkroom's paced page clock (0.1 s of game time per frame, 10 fps), at the desktop's full detail; the waits and panels between the moments are left out, and the guesses are answered by clicking the game's own choices. With the server running as above and Playwright installed (see Test it):
+
+```sh
+darkroom shoot tools/darkroom/media.json --force   # docs/preview/trailer.gif, .mp4, .webm and -poster.jpg
+darkroom gallery tools/darkroom/media.json --insert README.md
+```
 
 ## Releases
 

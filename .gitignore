@@ -2,3 +2,4 @@ shots/
 node_modules/
 __pycache__/
 dist/
+.darkroom/
