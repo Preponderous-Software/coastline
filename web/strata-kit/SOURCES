@@ -1,0 +1,11 @@
+# Where each vendored Strata web file comes from; web/strata-kit/update.sh
+# fetches them, tools/check-strata-web.sh checks them.
+# <path from repo root>              <source: strata:<path> at PIN, or <owner>/<repo>@<sha>:<path>>
+web/vendor/strata-loader.js          strata:web/kit/strata-loader.js
+web/vendor/strata-kit.js             strata:web/kit/strata-kit.js
+# The arcade hall's prebuilt engine and its scripts (Stephenson-NC, see LICENSE-arcade.md).
+web/vendor/hall-engine.js            Stephenson-Software/arcade@edd1f03ee2e795ced8538a9a71271d62d0637b6a:src/arcade/hall_assets/hall-engine.js
+web/vendor/hall-engine.wasm          Stephenson-Software/arcade@edd1f03ee2e795ced8538a9a71271d62d0637b6a:src/arcade/hall_assets/hall-engine.wasm
+web/vendor/hall-walk.js              Stephenson-Software/arcade@edd1f03ee2e795ced8538a9a71271d62d0637b6a:src/arcade/hall_assets/hall-walk.js
+web/vendor/hall-controls.js          Stephenson-Software/arcade@edd1f03ee2e795ced8538a9a71271d62d0637b6a:src/arcade/hall_assets/hall-controls.js
+web/vendor/LICENSE-arcade.md         Stephenson-Software/arcade@edd1f03ee2e795ced8538a9a71271d62d0637b6a:LICENSE
