@@ -36,7 +36,7 @@ On the Windows desktop, `play-coastline.bat` (also in `tools/`) boots Coastline 
 - `play-coastline.bat --economy`: the low-detail mode.
 - `play-coastline.bat --browser`: your normal browser instead of an app window.
 
-Keyboard: W A S D or arrows walk, Shift runs, drag to look, E uses, N opens the notebook. Touch: left stick walks (push it all the way to run), drag anywhere else to look, tap the yellow button to use. The camera turns only when you turn it.
+Keyboard: W S or ↑ ↓ walk, A D step sideways, ← → turn, Shift runs, drag to look, E uses, N opens the notebook. Touch: left stick walks (push it all the way to run), drag anywhere else to look, tap the yellow button to use. The camera turns only when you turn it.
 
 Any scene can be picked from the title screen, and **Skip scene** moves on during play.
 
@@ -67,8 +67,12 @@ Nothing in the game is typed in by hand. Every number is computed from one coast
 | `web/lessons.js` | The scenes, the guesses and their verdicts, saves |
 | `web/scene.js` | The island's ground, the camp, and the chain, net and islet meshes |
 | `web/main.js` | Engine boot, input, HUD, panels, figures and story |
+| `web/sound.js` | The synthesised sound: waves, story cues and the remembered mute |
+| `web/index.html`, `web/game.css` | The page and its chart-table look, including the phone layouts |
+| `web/fonts/` | The bundled fonts and their licences |
 | `web/vendor/` | The Strata kit and the arcade hall's prebuilt engine and walking code, unmodified |
-| `tools/` | The Windows launcher and its small server, `build-release.sh` (the release zip), and `darkroom/media.json` (the trailer's shot list) |
+| `web/strata-kit/` | The pins for `web/vendor/` (`PIN`, `SOURCES`, `SHA256SUMS`) and `update.sh`, which re-fetches them |
+| `tools/` | The Windows launcher and its small server, `build-release.sh` (the release zip), `check-strata-web.sh` (checks `web/vendor/` against its pins) and `darkroom/media.json` (the trailer's shot list) |
 
 ## Test it
 
