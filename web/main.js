@@ -377,7 +377,8 @@
   /* ------------------------------------------------------- 1: The Ruler */
   function startRuler(fromTitle) {
     enter(1, fromTitle ? S.SPAWN : null);
-    G.laid = []; clearSlot(SLOT.chain); drawSlate();
+    G.laid = []; G.settle = null;
+    clearSlot(SLOT.chain); drawSlate();
     G.step = "open";
     goal("Listen to Maren.");
     panel("How long is the coast?", `<p>Welcome, apprentice. The harbour wants one number for the new chart: the length of this island's coast.</p>
