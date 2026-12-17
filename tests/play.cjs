@@ -145,9 +145,20 @@ async function run(name, ctxOpts) {
   await ok(); await open(); assert.match(await title(), /Real coasts/); await shot("19-real-coasts"); await overflow("real coasts");
   const real = await p.textContent("#panel-body"); assert.match(real, /South Africa/); assert.match(real, /Australia/); assert.match(real, /Britain/);
   await ok(); await open(); assert.match(await title(), /chart/); await shot("20-end"); await overflow("end");
-  await ok(); await closed();
-  await p.evaluate(() => { const S = __coast.S, s = S.start; const at = {x: s[0] + S.inland[0] * 3, z: s[1] + S.inland[1] * 3}; __coast.tp(at.x, at.z, S.look(at, {x: s[0] + S.inland[1] * 20, z: s[1] - S.inland[0] * 20}), 0.4); });
-  await p.waitForTimeout(500); await shot("21-net-in-world");
+
+  /* ------------------------------------------------- playing it again
+     Without a reload: the second time round asks for the scene 1 guess too. */
+  await p.click("#panel-buttons .btn:last-child"); await wait(() => !document.getElementById("title").hidden);
+  assert.match(await p.textContent("#title-buttons .primary"), /Begin again/);
+  await p.click("#title-buttons .primary");
+  await open(); assert.match(await title(), /How long is the coast/); await ok(); await closed();
+  await useAt("cairn", -1.6, 0.35);
+  await open(); assert.match(await title(), /The 100 m chain/); await ok(); await closed();
+  await useAt("cairn", -1.6, 0.35);
+  await open(); assert.match(await title(), /The 10 m chain/); await ok();
+  await open(); assert.match(await title(), /Two answers/); await ok(); await closed();
+  await useAt("cairn", -1.6, 0.35);
+  await open(); assert.match(await title(), /Before you lay it/, "playing again asks for the 1 m guess again");
 
   /* ------------------------------------------- saves and skipping */
   await p.reload(); await wait(() => window.__coast && !document.getElementById("title").hidden, null, 60000);
@@ -163,6 +174,10 @@ async function run(name, ctxOpts) {
   await wait(() => __coast.G.scene === 3 && __coast.G.level === 5);
   await p.click("#skip"); await open(); await p.click("#panel-buttons .primary");
   await open(); assert.match(await title(), /chart/);
+  // The end panel's other way out: walk the finished island.
+  await ok(); await closed();
+  await p.evaluate(() => { const S = __coast.S, s = S.start; const at = {x: s[0] + S.inland[0] * 3, z: s[1] + S.inland[1] * 3}; __coast.tp(at.x, at.z, S.look(at, {x: s[0] + S.inland[1] * 20, z: s[1] - S.inland[0] * 20}), 0.4); });
+  await p.waitForTimeout(500); await shot("21-net-in-world");
 
   await overflow("final");
   console.log(name, "errors", errs);
