@@ -1,6 +1,6 @@
 {
   "name": "coastline",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "A walkable 3D island that teaches fractals.",
   "license": "MIT",
