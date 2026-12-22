@@ -144,6 +144,8 @@ async function run(name, ctxOpts) {
   const dimText = await p.textContent("#panel-body"); console.log(name, "diagram:", dimText.replace(/\s+/g, " ").slice(0, 160));
   await ok(); await open(); assert.match(await title(), /Real coasts/); await shot("19-real-coasts"); await overflow("real coasts");
   const real = await p.textContent("#panel-body"); assert.match(real, /South Africa/); assert.match(real, /Australia/); assert.match(real, /Britain/);
+  const byChains = await p.evaluate(() => __coast.F.dividerDimension(__coast.S.survey.chains).toFixed(2));
+  assert(real.includes(`the chains give ${byChains} and the nets`), "the real coasts panel compares the chains' dimension: " + real);
   await ok(); await open(); assert.match(await title(), /chart/); await shot("20-end"); await overflow("end");
 
   /* ------------------------------------------------- playing it again

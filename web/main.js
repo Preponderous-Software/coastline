@@ -556,14 +556,6 @@
       <p>That slope is the coast's <strong>fractal dimension</strong>: more than a line, less than an area.</p>`,
     [{label: "And real coasts?", primary: true, run: realPanel}], null, {after: () => drawLogLog("loglog")});
   }
-  /* The ruler (divider) dimension from the three chains: length grows as
-     ruler^(1 - D), so D = 1 - slope of log length against log ruler. */
-  function dividerDimension() {
-    const pts = survey.chains.map((c) => [Math.log(c.ruler), Math.log(c.length)]);
-    const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
-    const slope = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0);
-    return 1 - slope;
-  }
   function realPanel() {
     const all = F.REAL_COASTS;
     const list = all.concat([{name: "This island", d: survey.dimension, here: true}]).sort((a, b) => a.d - b.d);
@@ -571,7 +563,7 @@
     panel("Real coasts", `<p>Richardson's measurements give real coasts a dimension too. A smooth coast sits near 1; a ragged one climbs higher.</p>
       <table class="table"><thead><tr><th>Coast</th><th>Dimension</th></tr></thead><tbody>${rowsHtml}</tbody></table>
       <p class="cite">Approximate values from Richardson's data, as read by Mandelbrot, "How long is the coast of Britain?", <em>Science</em>, 1967.</p>
-      <p class="cite">Richardson measured with rulers, as your chains did; the nets count squares instead. For coasts like these the two give close answers: on this island the chains give ${dividerDimension().toFixed(2)} and the nets ${survey.dimension.toFixed(2)}.</p>`,
+      <p class="cite">Richardson measured with rulers, as your chains did; the nets count squares instead. For coasts like these the two give close answers: on this island the chains give ${F.dividerDimension(survey.chains).toFixed(2)} and the nets ${survey.dimension.toFixed(2)}.</p>`,
     [{label: "Finish the chart", primary: true, run: finish}], null);
   }
   function finish() {
