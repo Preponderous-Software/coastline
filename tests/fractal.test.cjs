@@ -67,9 +67,13 @@ t("the chains are measured on that same coast, and keep growing", () => {
   }
 });
 t("Richardson's law holds: log length against log ruler is a line of slope 1 - D", () => {
-  const fit = F.fitLogLog(s.chains.map((c) => c.ruler), s.chains.map((c) => c.length));
-  console.log("   chain slope", fit.slope.toFixed(3), "→ divider D", (1 - fit.slope).toFixed(3));
-  assert(1 - fit.slope > 1.1 && 1 - fit.slope < 1.35);
+  const d = F.dividerDimension(s.chains);
+  console.log("   chain slope", (1 - d).toFixed(3), "→ divider D", d.toFixed(3));
+  assert(d > 1.1 && d < 1.35);
+  near(d, s.dimension, 0.05, "the chains and the nets give close answers");
+});
+t("divider dimension: known on chains made to a known D", () => {
+  for (const D of [1, 1.25, 1.5]) near(F.dividerDimension([100, 10, 1].map((r) => ({ruler: r, length: 500 * r ** (1 - D)}))), D, 1e-9, "D " + D);
 });
 t("Koch: numbers come from the polygons", () => {
   const k = F.kochTable(6);

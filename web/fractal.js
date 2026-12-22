@@ -192,6 +192,11 @@
     const fit = fitLogLog(sizes, counts);
     return {sizes, counts, dimension: -fit.slope, r2: fit.r2};
   }
+  /* The ruler (divider) dimension from chains of {ruler, length}: length grows
+     as ruler^(1 - D), so D = 1 - slope of log length against log ruler. */
+  function dividerDimension(chains) {
+    return 1 - fitLogLog(chains.map((c) => c.ruler), chains.map((c) => c.length)).slope;
+  }
 
   /* ------------------------------------------------------------- Koch
      The snowflake: every edge's middle third is replaced by two sides of a
@@ -275,7 +280,7 @@
   }
 
   const Fractal = {hash, value, fbm, field, ISLAND, contour, signedArea, area, perimeter, divider, boxCount, boxCells,
-    fitLogLog, dimension, kochStep, koch, kochPieces, kochTable, circle, CHAINS, NETS, REAL_COASTS, survey};
+    fitLogLog, dimension, dividerDimension, kochStep, koch, kochPieces, kochTable, circle, CHAINS, NETS, REAL_COASTS, survey};
   if (typeof module !== "undefined" && module.exports) module.exports = Fractal;
   else root.Fractal = Fractal;
 })(typeof window !== "undefined" ? window : globalThis);
