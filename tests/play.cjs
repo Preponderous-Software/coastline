@@ -14,6 +14,9 @@ async function run(name, ctxOpts) {
   const c = await b.newContext(ctxOpts);
   const p = await c.newPage();
   const errs = [];
+  // The arcade's play milestones, as the page announces them.
+  await c.addInitScript(() => { window.__reached = []; addEventListener("arcade:reached", (e) => window.__reached.push(e.detail)); });
+  const milestones = async (want, where) => assert.deepEqual(await p.evaluate(() => window.__reached), want, `${name}: milestones ${where}`);
   p.on("pageerror", (e) => errs.push(e.message));
   p.on("console", (m) => { if (m.type() === "error" && !/fonts\.g|ERR_|Failed to load resource/.test(m.text())) errs.push(m.text()); });
   const wait = (fn, arg, ms = 40000) => p.waitForFunction(fn, arg, {timeout: ms, polling: 100});
@@ -79,8 +82,10 @@ async function run(name, ctxOpts) {
 
   await standAt("cairn", -1.6, 0.35);
   await wait(() => /100 m chain/.test(__coast.use() || "")); await shot("03-cairn"); await overflow("cairn");
+  await milestones([], "before the first chain");
   await p.evaluate(() => __coast.act());
-  await open(); assert.match(await title(), /100 m chain/); await p.waitForTimeout(300); await shot("04-chain-100"); await overflow("100 m panel");
+  await open(); assert.match(await title(), /100 m chain/);
+  await milestones(["first-chain"], "after the first chain"); await p.waitForTimeout(300); await shot("04-chain-100"); await overflow("100 m panel");
   const lengths = [];
   lengths.push(await p.textContent("#panel-body .big"));
   await ok(); await closed();
@@ -101,7 +106,9 @@ async function run(name, ctxOpts) {
   assert(nums[0] < nums[1] && nums[1] < nums[2], "each shorter chain finds more coast");
   await ok(); await open(); assert.match(await title(), /So how long/); await ok();
   await open(); assert.match(await title(), /Richardson/); await shot("09-richardson"); await overflow("richardson");
+  await milestones(["first-chain"], "before leaving scene 1");
   await ok(); await closed();
+  await milestones(["first-chain", "ruler-done"], "after scene 1");
 
   /* ------------------------------------------ Scene 2: The Snowflake */
   await wait(() => __coast.G.scene === 2 && __coast.G.mode === "play", null, 10000);   // after the scene card
@@ -125,6 +132,8 @@ async function run(name, ctxOpts) {
   assert.match(await p.textContent("#panel-body"), /4\/3 as long/);
   await ok(); await open(); assert.match(await title(), /Bays inside bays/); await ok(); await closed();
 
+  await milestones(["first-chain", "ruler-done", "snowflake-done"], "after scene 2");
+
   /* ------------------------------------------------ Scene 3: The Net */
   await wait(() => __coast.G.scene === 3 && __coast.G.mode === "play", null, 10000);   // after the scene card
   await useAt("netPost", 1.8, 0.3);
@@ -146,7 +155,9 @@ async function run(name, ctxOpts) {
   const real = await p.textContent("#panel-body"); assert.match(real, /South Africa/); assert.match(real, /Australia/); assert.match(real, /Britain/);
   const byChains = await p.evaluate(() => __coast.F.dividerDimension(__coast.S.survey.chains).toFixed(2));
   assert(real.includes(`the chains give ${byChains} and the nets`), "the real coasts panel compares the chains' dimension: " + real);
+  await milestones(["first-chain", "ruler-done", "snowflake-done"], "before finishing the chart");
   await ok(); await open(); assert.match(await title(), /chart/); await shot("20-end"); await overflow("end");
+  await milestones(["first-chain", "ruler-done", "snowflake-done", "chart-finished"], "after finishing");
 
   /* ------------------------------------------------- playing it again
      Without a reload: the second time round asks for the scene 1 guess too. */
@@ -176,6 +187,7 @@ async function run(name, ctxOpts) {
   await wait(() => __coast.G.scene === 3 && __coast.G.level === 5);
   await p.click("#skip"); await open(); await p.click("#panel-buttons .primary");
   await open(); assert.match(await title(), /chart/);
+  await milestones([], "after continuing a save and skipping to the end");
   // The end panel's other way out: walk the finished island.
   await ok(); await closed();
   await p.evaluate(() => { const S = __coast.S, s = S.start; const at = {x: s[0] + S.inland[0] * 3, z: s[1] + S.inland[1] * 3}; __coast.tp(at.x, at.z, S.look(at, {x: s[0] + S.inland[1] * 20, z: s[1] - S.inland[0] * 20}), 0.4); });
