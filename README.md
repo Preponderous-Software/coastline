@@ -20,7 +20,7 @@ It has three scenes and is [live in the browser](https://coastline.play.danielst
 
 ## Play it online
 
-https://coastline.play.danielstephenson.dev (deployed by CI from `main`).
+https://coastline.play.danielstephenson.dev (deployed by CI from `main`). On arcade, the page announces how far a visit got as an `arcade:reached` event, which arcade counts without saying who: `first-chain`, `ruler-done`, `snowflake-done` and `chart-finished`. Skipping a scene announces nothing.
 
 ## Run it
 

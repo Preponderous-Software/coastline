@@ -57,6 +57,8 @@
     busy: false,            // a chain or net is being laid out
   };
 
+  // Tells the page how far this visit got; arcade counts it without saying who.
+  const reached = (id) => { try { window.dispatchEvent(new CustomEvent("arcade:reached", {detail: id})); } catch (e) {} };
   const loadSave = () => L.parseSave(StrataKit.store.get(SAVE_KEY));
   function writeSave(done) {
     const prev = loadSave();
@@ -390,7 +392,7 @@
     const c = nextChain();
     if (!c) return;
     if (c.ruler === 1 && !G.settle) { predictSettle(); return; }
-    layChain(c, () => { G.laid.push(c); drawSlate(); chainPanel(c); });
+    layChain(c, () => { G.laid.push(c); if (G.laid.length === 1) reached("first-chain"); drawSlate(); chainPanel(c); });
   }
   function chainPanel(c) {
     const prev = G.laid[G.laid.length - 2];
@@ -433,7 +435,7 @@
     panel("Richardson's rulers", `<p>Lewis Fry Richardson measured real coasts and borders with shorter and shorter rulers. Every time, the length grew, and each coast grew at its own steady rate.</p>
       <table class="table"><thead><tr><th>Your chain</th><th>Coast</th></tr></thead><tbody>${rowsHtml}</tbody></table>
       <p>In 1967 Benoit Mandelbrot used his numbers in a paper with a famous title: <em>How long is the coast of Britain?</em></p>`,
-    [{label: "On to the snowflake", primary: true, run: () => { closePanel(); G.reached = Math.max(G.reached, 2); writeSave(); nextScene(2); }}], null);
+    [{label: "On to the snowflake", primary: true, run: () => { closePanel(); reached("ruler-done"); G.reached = Math.max(G.reached, 2); writeSave(); nextScene(2); }}], null);
   }
 
   /* --------------------------------------------------- 2: The Snowflake */
@@ -495,7 +497,7 @@
   function snowflakeLink() {
     panel("Bays inside bays", `<p>Your island isn't tidy like this, but it's built the same way. Look closely at a bay and it has smaller bays, and those have smaller ones.</p>
       <p>That's why each shorter chain found more. Mathematicians call shapes like this <strong>fractals</strong>.</p>`,
-    [{label: "On to the net", primary: true, run: () => { closePanel(); G.reached = Math.max(G.reached, 3); writeSave(); nextScene(3); }}], null, {who: MAREN});
+    [{label: "On to the net", primary: true, run: () => { closePanel(); reached("snowflake-done"); G.reached = Math.max(G.reached, 3); writeSave(); nextScene(3); }}], null, {who: MAREN});
   }
 
   /* ---------------------------------------------------------- 3: The Net */
@@ -564,7 +566,7 @@
       <table class="table"><thead><tr><th>Coast</th><th>Dimension</th></tr></thead><tbody>${rowsHtml}</tbody></table>
       <p class="cite">Approximate values from Richardson's data, as read by Mandelbrot, "How long is the coast of Britain?", <em>Science</em>, 1967.</p>
       <p class="cite">Richardson measured with rulers, as your chains did; the nets count squares instead. For coasts like these the two give close answers: on this island the chains give ${F.dividerDimension(survey.chains).toFixed(2)} and the nets ${survey.dimension.toFixed(2)}.</p>`,
-    [{label: "Finish the chart", primary: true, run: finish}], null);
+    [{label: "Finish the chart", primary: true, run: () => { reached("chart-finished"); finish(); }}], null);
   }
   function finish() {
     G.mode = "free"; G.step = "free"; G.reached = 3; writeSave(true);
